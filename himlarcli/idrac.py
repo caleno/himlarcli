@@ -6,6 +6,9 @@ Example:
 
     sm = SupermicroIdracClient("10.0.0.6", "admin", "pass")
     sm.create_user("monitor", "strong-pass")
+
+    hw = HuaweiIdracClient("10.0.0.7", "admin", "pass")
+    hw.create_user("monitor", "strong-pass")
 """
 
 import json
@@ -20,6 +23,7 @@ __all__ = [
     "BaseRedfishIdracClient",
     "DellIdracClient",
     "SupermicroIdracClient",
+    "HuaweiIdracClient",
 ]
 
 
@@ -210,3 +214,10 @@ class SupermicroIdracClient(BaseRedfishIdracClient):
 
     def _account_update_url(self, slot: int) -> str:
         return f"{self._base_url()}/redfish/v1/AccountService/Accounts/{slot}"
+
+
+class HuaweiIdracClient(SupermicroIdracClient):
+    """Supermicro-style workflow with Huawei default role."""
+
+    def _default_role(self) -> str:
+        return "Commonuser"
