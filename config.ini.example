@@ -40,5 +40,15 @@ from_addr=no-reply@uib.no
 server=ldap.uib.no
 base_dn=dc=uib,dc=no
 
+[idrac]
+username=root
+password=calvin
+# optional HTTP/HTTPS proxy in curl syntax, leave blank when direct
+proxy=
+# set to true to validate TLS certificates
+verify=false
+# request timeout in seconds
+timeout=30
+
 [log]
 path=./
